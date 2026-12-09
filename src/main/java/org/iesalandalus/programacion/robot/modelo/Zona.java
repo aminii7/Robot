@@ -6,6 +6,10 @@ public record Zona(int alto, int ancho) {
     public static final int ALTO_MINIMO = 10;
     public static final int ALTO_MAXIMO = 100;
 
+    public Zona(){
+        this(10,10);
+    }
+
     public Zona {
        validarAncho(ancho);
        validarAlto(alto);
