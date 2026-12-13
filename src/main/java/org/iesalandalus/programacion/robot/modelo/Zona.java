@@ -35,11 +35,11 @@ public record Zona(int alto, int ancho) {
         Objects.requireNonNull(coordenada,"La coordenada no puede ser nula.");
         return (perteneceX(coordenada.x())) && perteneceY(coordenada.y());
         }
-        private boolean perteneceX(int x){
+        public boolean perteneceX(int x){
         return (x >= 0 && x < ancho);
         }
 
-        private boolean perteneceY(int y){
+        public boolean perteneceY(int y){
         return (y >=0 && y < alto);
         }
 
