@@ -1,5 +1,7 @@
 package org.iesalandalus.programacion.robot.modelo;
 
+import java.util.Objects;
+
 public record Zona(int alto, int ancho) {
     public static final int ANCHO_MINIMO = 10;
     public static final int ANCHO_MAXIMO = 100;
@@ -7,7 +9,7 @@ public record Zona(int alto, int ancho) {
     public static final int ALTO_MAXIMO = 100;
 
     public Zona(){
-        this(10,10);
+        this(ANCHO_MINIMO,ALTO_MINIMO);
     }
 
     public Zona {
@@ -26,14 +28,19 @@ public record Zona(int alto, int ancho) {
         }
     }
     public Coordenada getCentro() {
+
         return new Coordenada(ancho / 2,alto / 2);
     }
     public boolean pertenece (Coordenada coordenada) {
-        if (coordenada == null) {
-            return false;
+        Objects.requireNonNull(coordenada,"La coordenada no puede ser nula.");
+        return (perteneceX(coordenada.x())) && perteneceY(coordenada.y());
         }
-        return coordenada.x() >= 0 && coordenada.x() < ancho && coordenada.y() >= 0 && coordenada.y() <alto;
+        private boolean perteneceX(int x){
+        return (x >= 0 && x < ancho);
+        }
+
+        private boolean perteneceY(int y){
+        return (y >=0 && y < alto);
         }
 
     }
-
