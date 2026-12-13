@@ -86,7 +86,7 @@ public class Robot {
     }
 
     public girarALaIzquierda(Orientacion orientacion){
-        switch (Orientacion orientacion){
+        switch (Orientacion orientacion) {
             case SUROESTE -> SUROESTE;
             case NOROESTE -> NOROESTE;
             case SURESTE -> SURESTE;
